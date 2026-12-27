@@ -3,15 +3,15 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>OwlHours - Rendering tools for Unity &amp; quiet games</title>
-<meta name="description" content="OwlHours is an independent studio building rendering tools for Unity 6 and considered, grown-up games about the spaces people live in.">
+<title>OwlHours - Independent games &amp; tools for Unity</title>
+<meta name="description" content="Explore the games and Unity tools made by OwlHours, an independent game studio.">
 <link rel="canonical" href="https://owlhours.space/">
 
 <!-- Open Graph / social preview -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="OwlHours">
-<meta property="og:title" content="OwlHours — Rendering tools for Unity &amp; quiet games">
-<meta property="og:description" content="Rendering tools for Unity 6 and considered, grown-up games about the spaces people live in.">
+<meta property="og:title" content="OwlHours — Independent games &amp; tools for Unity">
+<meta property="og:description" content="Explore the games and Unity tools made by OwlHours, an independent game studio.">
 <meta property="og:url" content="https://owlhours.space/">
 <meta property="og:image" content="https://owlhours.space/assets/img/owlhours-logo.png">
 <meta name="twitter:card" content="summary">
@@ -30,7 +30,7 @@
     --surface2: #16222F;
     --ink: #ECE9E0;
     --ink-soft: #A7B0A1;
-    --ink-dim: #6E7A69;
+    --ink-dim: #899584;
     --sage: #8FAE93;
     --sage-tint: #C7DDC8;
     --amber: #E3A855;
@@ -82,47 +82,49 @@
   }
   .nav-toggle span{display:block; width:100%; height:2px; background:var(--ink); border-radius:2px;}
 
-  /* ── FULL-BLEED HERO ──────────────────────────────────────────────────
-     Replace the <svg> inside .hero-media with <img> or <video> when a real
-     photo/render is ready. Keep .hero-scrim and .hero-content as-is —
-     they sit on top and don't depend on what's behind them.
-  ───────────────────────────────────────────────────────────────────── */
-  .hero-full{
-    position:relative; width:100%; height:56vh; min-height:420px;
-    overflow:hidden; border-bottom:1px solid var(--hairline);
+  .hero-full{background:#fce9d2; color:#263e38;}
+  nav{height:76px;}
+  .hero-inner{position:relative;isolation:isolate;overflow:hidden;height:clamp(360px,45vw,660px);display:flex;align-items:center;justify-content:center;}
+  .hero-copy{position:relative;z-index:1;width:min(450px,calc(100% - 32px));text-align:center;
+    padding:clamp(20px,2.4vw,38px);border-radius:20px;color:#263e38;
+    background:rgba(255,244,224,.52);border:1px solid rgba(255,255,255,.55);
+    -webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);}
+  .studio-preview{position:absolute;inset:0;}
+  .studio-stage{position:absolute;inset:0;}
+  .studio-stage img,.studio-stage canvas{display:block;width:100%;height:100%;object-fit:cover;}
+  .studio-stage canvas{position:absolute;inset:0;visibility:hidden;}
+  .studio-preview.ready canvas{visibility:visible;cursor:grab;touch-action:pan-y;user-select:none;}
+  .studio-preview.ready canvas.dragging{cursor:grabbing;}
+  .studio-preview.ready img{opacity:0;}
+  .eyebrow{font-size:13px; font-weight:600; color:#33473b; margin-bottom:16px;}
+  h1{font:500 clamp(48px,6vw,84px)/1.03 'Fraunces',Georgia,serif;
+    letter-spacing:-0.045em; margin:0 0 20px;}
+  .hero-sub{font-size:clamp(16px,1.4vw,19px); max-width:37ch; margin:0 auto 26px;}
+  .cta-row{display:flex; align-items:center; justify-content:center; flex-wrap:wrap; gap:12px 20px;}
+  .btn{display:inline-block; font-weight:600; font-size:14px; text-underline-offset:4px;}
+  .btn.primary{background:#254b40; color:white; padding:12px 20px; border-radius:24px; text-decoration:none;}
+  .btn.ghost{color:#254b40;}
+  .btn:hover{text-decoration:underline;}
+  .game-feature{display:grid; grid-template-columns:1.2fr 1fr; align-items:center;
+    gap:clamp(24px,5vw,68px); color:var(--ink); text-decoration:none;}
+  .game-feature img{display:block; width:100%; height:auto; border-radius:10px;}
+  .games-intro{margin-bottom:clamp(24px,4vw,44px);}
+  .games-intro h2{font:500 32px/1.15 'Fraunces',Georgia,serif;margin:0 0 10px;}
+  .games-intro p{color:var(--ink-soft);margin:0;max-width:58ch;}
+  .game-feature h3{font:500 clamp(30px,4vw,50px)/1.1 'Fraunces',Georgia,serif; margin:12px 0;}
+  .game-feature p{color:var(--ink-soft); max-width:37ch;}
+  .game-feature .detail{color:var(--amber-tint); text-decoration:underline; text-underline-offset:4px;}
+  .track.worlds{position:relative;z-index:1;padding-bottom:0;scroll-margin-top:76px;
+    background:radial-gradient(ellipse 72% 120px at 66% 0%,rgba(227,168,85,.15),transparent 100%);}
+  @media(max-width:760px){
+    .game-feature{grid-template-columns:1fr;}
+    .hero-inner{height:clamp(500px,70svh,600px);}
+    .hero-copy{width:min(360px,calc(100% - 32px));padding:16px 20px;border-radius:16px;}
+    .hero-copy .eyebrow{margin-bottom:6px;}
+    .hero-copy h1{font-size:44px;margin-bottom:8px;}
+    .hero-copy .hero-sub{font-size:16px;line-height:1.45;margin-bottom:12px;}
+
   }
-  .hero-media{position:absolute; inset:0; width:100%; height:100%;}
-  .hero-media svg{width:100%; height:100%; display:block;}
-  .hero-media img{width:100%; height:100%; display:block; object-fit:cover; object-position:center;}
-  .hero-scrim{
-    position:absolute; inset:0;
-    background:linear-gradient(180deg, rgba(8,17,28,0.55) 0%, rgba(8,17,28,0.35) 40%, rgba(8,17,28,0.75) 100%);
-  }
-  .hero-content{
-    position:absolute; inset:0; z-index:2;
-    display:flex; flex-direction:column; align-items:center; justify-content:center;
-    text-align:center; padding:0 24px;
-  }
-  .eyebrow{
-    font-family:'JetBrains Mono', monospace; font-size:12px; letter-spacing:0.08em;
-    color:var(--sage-tint); text-transform:uppercase; margin-bottom:18px;
-  }
-  h1{
-    font-family:'Fraunces',serif; font-weight:500; font-size:48px; line-height:1.1;
-    margin:0 0 18px; letter-spacing:-0.01em; color:#fff;
-    text-wrap:balance;
-  }
-  h1 em{font-style:italic; color:var(--amber-tint);}
-  .hero-sub{
-    font-size:16px; color:rgba(236,233,224,0.82); max-width:460px; margin:0 0 30px;
-  }
-  .cta-row{display:flex; gap:16px;}
-  .btn{
-    font-size:14px; font-weight:500; padding:12px 24px; border-radius:3px;
-    text-decoration:none; display:inline-block; border:1px solid transparent;
-  }
-  .btn.primary{background:var(--amber); color:#241a0c;}
-  .btn.ghost{color:#fff; border-color:rgba(255,255,255,0.35);}
 
   /* TRACK SECTIONS */
   .track{padding:72px 0;}
@@ -134,7 +136,10 @@
     font-family:'JetBrains Mono', monospace; font-size:12px; letter-spacing:0.06em; text-transform:uppercase;
   }
   .track.tools .track-label{color:var(--sage-tint);}
-  .track.worlds .track-label{color:var(--plum-tint);}
+  .track.worlds .track-label{
+    font-family:'Inter',sans-serif; font-size:13px; font-weight:500;
+    letter-spacing:normal; text-transform:none; color:var(--plum-tint);
+  }
   .track-head h2{
     font-family:'Fraunces',serif; font-weight:500; font-size:26px; margin:6px 0 0; color:var(--ink);
   }
@@ -198,8 +203,6 @@
   footer .logo{font-size:14px; color:var(--ink-soft);}
 
   @media (max-width:640px){
-    .hero-full{height:64vh;}
-    h1{font-size:34px;}
     .cardgrid{grid-template-columns:1fr;}
     .nav-toggle{display:flex;}
     .navlinks{
@@ -221,35 +224,53 @@
     <span></span><span></span><span></span>
   </button>
   <div class="navlinks">
+    <a href="/worlds/">Games</a>
     <a href="/tools/">Tools</a>
-    <a href="/worlds/">Worlds</a>
     <a href="/about/">About</a>
     <a href="/contact/">Contact</a>
   </div>
 </nav>
 
 <section class="hero-full">
-  <div class="hero-media">
-    <img src="/assets/img/hero-night-studio.webp" alt="A cozy desk at night, with a monitor showing a rendering tool, a warm lamp, and a moonlit town visible through the window." loading="eager" fetchpriority="high">
-  </div>
-  <div class="hero-scrim"></div>
-  <div class="hero-content">
-    <div class="eyebrow">Software &amp; small worlds</div>
-    <h1>We make games.<br>We build <em>tools</em>.</h1>
-    <p class="hero-sub">An independent studio building rendering tools for Unity and quiet, considered games about the spaces people live in.</p>
-    <div class="cta-row">
-      <a class="btn primary" href="/tools/">See the tools</a>
-      <a class="btn ghost" href="/worlds/">See the worlds</a>
+  <div class="hero-inner">
+    <div class="hero-copy">
+      <div class="eyebrow">Independent game studio</div>
+      <h1>OwlHours</h1>
+      <p class="hero-sub">Welcome to our studio. We make games and build tools for fellow Unity developers.</p>
+      <div class="cta-row">
+        <a class="btn primary" href="/worlds/">Explore our games →</a>
+        <a class="btn ghost" href="/tools/">Tools for Unity</a>
+      </div>
+    </div>
+    <div class="studio-preview">
+      <div class="studio-stage"><img src="/assets/img/studio-preview.webp?v=6" width="1008" height="648" alt="A miniature night studio with a wooden desk, mustard chair, and moonlit town outside the window."></div>
     </div>
   </div>
 </section>
 
-<div class="wrap">
+<section class="track worlds" id="studio-projects">
+  <div class="wrap">
+    <header class="games-intro">
+      <h2>Our games</h2>
+      <p>We’re working on a new game. In the meantime, take a look inside Room to Bloom.</p>
+    </header>
+    <a class="game-feature" href="/worlds/room-to-bloom/#gameplay">
+      <img src="/assets/img/screenshots/room-to-bloom.webp" alt="Room to Bloom gameplay showing a furniture catalog and a client reacting to a furnished apartment." width="1322" height="880" loading="lazy">
+      <div>
+        <span class="track-label">From our projects · PC · On hold</span>
+        <h3>Room to Bloom</h3>
+        <p>Pick out a chair, make room for a plant, and hear what your client thinks as their apartment takes shape.</p>
+        <span class="detail">Take a closer look →</span>
+      </div>
+    </a>
+  </div>
+</section>
 
+<div class="wrap">
   <section class="track tools">
     <div class="track-head">
       <div>
-        <div class="track-label">01 — Tools</div>
+        <div class="track-label">Studio tools</div>
         <h2>Rendering for Unity 6</h2>
       </div>
       <div class="track-count">2 shipped, 1 in progress</div>
@@ -294,42 +315,6 @@
     </div>
   </section>
 
-  <section class="track worlds">
-    <div class="track-head">
-      <div>
-        <div class="track-label">02 — Worlds</div>
-        <h2>Games about rooms and growth</h2>
-      </div>
-      <div class="track-count">1 in development</div>
-    </div>
-    <div class="cardgrid">
-      <a class="card card-photo" href="/worlds/room-to-bloom/">
-        <img class="card-photo-img" src="/assets/img/screenshots/room-to-bloom.webp" alt="Room to Bloom gameplay screenshot" loading="lazy">
-        <div class="card-scrim"></div>
-        <div class="card-body">
-        <span class="tag">Home &amp; decor</span>
-        <h3>Room to Bloom</h3>
-        <p>A grown-up decorating game about turning empty rooms into places worth living in, one considered choice at a time.</p>
-        <div class="meta"><span>In development</span><span>Wishlist soon</span></div>
-        </div>
-      </a>
-      <div class="card dim">
-        <div class="card-banner">
-          <svg viewBox="0 0 400 150" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
-            <rect width="400" height="150" fill="#0C131C"/>
-            <path d="M150 210 C 110 130, 20 130, 0 210 C -20 270, 90 290, 150 270 C 210 290, 320 270, 300 210 C 280 130, 190 130, 150 210 Z" fill="none" stroke="#B993A0" stroke-opacity="0.4" stroke-width="1.5" stroke-dasharray="6 7"/>
-            <circle cx="345" cy="15" r="50" fill="none" stroke="#ECE9E0" stroke-opacity="0.18" stroke-width="1.5"/>
-          </svg>
-        </div>
-        <div class="card-body">
-        <span class="tag">Untitled</span>
-        <h3>Next project</h3>
-        <p>Early concept work. Not casual, not dark — somewhere quieter in between.</p>
-        <div class="meta"><span>Concept</span><span>—</span></div>
-        </div>
-      </div>
-    </div>
-  </section>
 
 </div>
 
@@ -338,5 +323,6 @@
   <div>owlhours.space</div>
 </footer>
 
+<script type="module" src="/assets/js/studio.js?v=8"></script>
 </body>
 </html>
